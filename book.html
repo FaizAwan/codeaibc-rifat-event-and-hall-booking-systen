@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Event Hall Online | Request a Booking | EventHall</title>
+  <meta name="description" content="Send a hall booking request in four simple steps. Choose your event, hall, date and slot, add services, and confirm your contact details.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.eventhall.example/book.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EventHall">
+  <meta property="og:title" content="Book an Event Hall Online | EventHall">
+  <meta property="og:description" content="Send a hall booking request in four simple steps with transparent pricing.">
+  <meta property="og:url" content="https://www.eventhall.example/book.html">
+  <meta property="og:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elegant banquet hall set up for a wedding reception">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Book an Event Hall | EventHall">
+  <meta name="twitter:description" content="Send a hall booking request in four simple steps.">
+  <meta name="twitter:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta name="twitter:image:alt" content="Elegant banquet hall set up for a wedding reception">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.eventhall.example/" },
+      { "@type": "ListItem", "position": 2, "name": "Halls", "item": "https://www.eventhall.example/halls.html" },
+      { "@type": "ListItem", "position": 3, "name": "Book", "item": "https://www.eventhall.example/book.html" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="logo" aria-label="EventHall home">
+        <span class="logo__mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+        EventHall
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="halls.html">Halls</a></li>
+          <li><a href="book.html" aria-current="page">Book Now</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn--primary btn--desktop" href="book.html" aria-current="page">Book Now</a>
+        <details class="mobile-menu">
+          <summary aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="mobile-menu__panel">
+            <a href="index.html">Home</a>
+            <a href="halls.html">Halls</a>
+            <a href="book.html" aria-current="page">Book Now</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="halls.html">Halls</a></li>
+            <li><span aria-current="page">Book</span></li>
+          </ol>
+        </nav>
+        <h1 style="margin-top:var(--space-4)">Send a booking request</h1>
+        <p>Complete your booking request in four simple steps. Pricing is transparent, and the owner confirms the final details.</p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="form-title">
+      <div class="container">
+        <h2 id="form-title" class="visually-hidden">Booking form</h2>
+
+        <div class="prototype-note" role="note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <p><strong>Prototype note:</strong> This is a front-end prototype. Form data is not saved, and availability uses sample data.</p>
+        </div>
+
+        <ol class="step-indicator" aria-label="Booking progress">
+          <li class="is-done"><span>Event details</span></li>
+          <li class="is-active" aria-current="step"><span>Hall &amp; date</span></li>
+          <li><span>Add-ons</span></li>
+          <li><span>Contact &amp; review</span></li>
+        </ol>
+
+        <div class="booking-layout">
+          <form class="form-card" action="confirmation.html" method="get" novalidate id="booking-form">
+
+            <!-- Step 1: Event details -->
+            <fieldset class="form-section" id="step-event">
+              <legend>1. Event details</legend>
+              <p class="section-help">Tell us the basics about your event.</p>
+              <div class="field-grid field-grid--2">
+                <div class="field">
+                  <label for="event-type">Event type <span aria-hidden="true">*</span></label>
+                  <select id="event-type" name="eventType" class="select" required aria-describedby="event-type-err">
+                    <option value="">Select event type</option>
+                    <option>Wedding</option>
+                    <option>Corporate</option>
+                    <option>Birthday</option>
+                    <option>Conference</option>
+                    <option>Engagement</option>
+                    <option>Workshop</option>
+                  </select>
+                  <span class="error-msg" id="event-type-err">Please select an event type.</span>
+                </div>
+                <div class="field">
+                  <label for="event-name">Event name <span aria-hidden="true">*</span></label>
+                  <input id="event-name" name="eventName" class="input" type="text" autocomplete="off" required minlength="3" maxlength="80" placeholder="e.g. Sharma family reception" aria-describedby="event-name-hint event-name-err">
+                  <span class="hint" id="event-name-hint">3 to 80 characters.</span>
+                  <span class="error-msg" id="event-name-err">Event name must be at least 3 characters.</span>
+                </div>
+                <div class="field">
+                  <label for="guests">Guest count <span aria-hidden="true">*</span></label>
+                  <input id="guests" name="guests" class="input" type="number" inputmode="numeric" min="10" max="1000" step="1" required aria-describedby="guests-hint guests-err" placeholder="e.g. 250">
+                  <span class="hint" id="guests-hint">Between 10 and 1000 guests.</span>
+                  <span class="error-msg" id="guests-err">Guest count must be between 10 and 1000.</span>
+                </div>
+                <div class="field">
+                  <label for="guest-range">Expected guests in words</label>
+                  <select id="guest-range" class="select">
+                    <option>Under 100</option>
+                    <option>100 to 300</option>
+                    <option>300 to 600</option>
+                    <option>Above 600</option>
+                  </select>
+                  <span class="hint">For reference only. Enter the exact count above.</span>
+                </div>
+              </div>
+              <div class="field mt-4">
+                <label for="event-desc">Event description</label>
+                <textarea id="event-desc" name="eventDescription" class="textarea" maxlength="500" placeholder="Describe your event, such as the theme, timing and any special needs." aria-describedby="desc-hint"></textarea>
+                <span class="hint" id="desc-hint">Optional. Up to 500 characters.</span>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Hall and date -->
+            <fieldset class="form-section" id="availability">
+              <legend>2. Hall, date and slot</legend>
+              <p class="section-help">Choose a hall, then pick an available date and slot from the calendar.</p>
+              <div class="field-grid field-grid--2">
+                <div class="field">
+                  <label for="hall">Hall <span aria-hidden="true">*</span></label>
+                  <select id="hall" name="hall" class="select" required aria-describedby="hall-err">
+                    <option value="">Select a hall</option>
+                    <option value="royal-orchid" selected>Royal Orchid Banquet (600 seated)</option>
+                    <option value="skyline">Skyline Conference Hall (250 seated)</option>
+                    <option value="garden">Garden Pavilion (350 seated)</option>
+                    <option value="lakeside">Lakeside Workshop Studio (60 seated)</option>
+                    <option value="velvet">Velvet Lounge (120 seated)</option>
+                    <option value="heritage">Heritage Courtyard (450 seated)</option>
+                  </select>
+                  <span class="error-msg" id="hall-err">Please select a hall.</span>
+                </div>
+                <div class="field">
+                  <label for="event-date">Event date <span aria-hidden="true">*</span></label>
+                  <input id="event-date" name="date" class="input" type="date" required aria-describedby="date-hint date-err">
+                  <span class="hint" id="date-hint">Past dates cannot be selected.</span>
+                  <span class="error-msg" id="date-err">Please choose a valid future date.</span>
+                </div>
+              </div>
+
+              <aside class="hall-preview" aria-label="Selected hall preview">
+                <div class="hall-preview__media">
+                  <picture>
+                    <source type="image/webp" srcset="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&amp;q=80&amp;fit=crop&amp;fm=webp 600w, https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&amp;q=80&amp;fit=crop&amp;fm=webp 800w" sizes="(min-width: 1024px) 360px, 100vw">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&amp;q=80&amp;fit=crop&amp;fm=jpg" srcset="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&amp;q=80&amp;fit=crop&amp;fm=jpg 600w, https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg 800w" sizes="(min-width: 1024px) 360px, 100vw" width="800" height="450" alt="Royal Orchid Banquet hall with round dining tables and a lit stage" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.closest('.hall-preview__media').classList.add('is-fallback')">
+                  </picture>
+                </div>
+                <div class="hall-preview__body">
+                  <h3>Royal Orchid Banquet</h3>
+                  <p>Pune, Camp · Up to 600 seated</p>
+                </div>
+              </aside>
+
+              <div class="mt-6">
+                <p class="field-label" id="slot-label" style="font-weight:600;color:var(--color-dark);font-size:var(--fs-sm);margin-bottom:var(--space-3)">Time slot <span aria-hidden="true">*</span></p>
+                <div class="radio-tiles" role="radiogroup" aria-labelledby="slot-label">
+                  <label class="radio-tile"><input type="radio" name="slot" value="morning" required><span>Morning<small>9:00 AM – 1:00 PM</small></span></label>
+                  <label class="radio-tile"><input type="radio" name="slot" value="afternoon"><span>Afternoon<small>2:00 PM – 6:00 PM</small></span></label>
+                  <label class="radio-tile"><input type="radio" name="slot" value="evening"><span>Evening<small>7:00 PM – 11:00 PM</small></span></label>
+                  <label class="radio-tile"><input type="radio" name="slot" value="fullday"><span>Full Day<small>9:00 AM – 11:00 PM</small></span></label>
+                </div>
+              </div>
+
+              <div class="calendar mt-6" id="calendar" aria-labelledby="cal-title">
+                <div class="calendar__head">
+                  <span id="cal-title">Availability, March 2025</span>
+                  <span class="badge badge--neutral">Sample data</span>
+                </div>
+                <div class="calendar__grid" role="table" aria-label="Availability for March 2025">
+                  <div class="dow" role="columnheader">Mon</div>
+                  <div class="dow" role="columnheader">Tue</div>
+                  <div class="dow" role="columnheader">Wed</div>
+                  <div class="dow" role="columnheader">Thu</div>
+                  <div class="dow" role="columnheader">Fri</div>
+                  <div class="dow" role="columnheader">Sat</div>
+                  <div class="dow" role="columnheader">Sun</div>
+                  <div class="day is-empty" aria-hidden="true"></div>
+                  <div class="day is-empty" aria-hidden="true"></div>
+                  <div class="day is-free" role="cell" aria-label="March 1, available">1</div>
+                  <div class="day is-free" role="cell" aria-label="March 2, available">2</div>
+                  <div class="day is-booked" role="cell" aria-label="March 3, booked, unavailable" aria-disabled="true">3</div>
+                  <div class="day is-free" role="cell" aria-label="March 4, available">4</div>
+                  <div class="day is-free" role="cell" aria-label="March 5, available">5</div>
+                  <div class="day is-booked" role="cell" aria-label="March 6, booked, unavailable" aria-disabled="true">6</div>
+                  <div class="day is-free" role="cell" aria-label="March 7, available">7</div>
+                  <div class="day is-free" role="cell" aria-label="March 8, available">8</div>
+                  <div class="day is-free" role="cell" aria-label="March 9, available">9</div>
+                  <div class="day is-booked" role="cell" aria-label="March 10, booked, unavailable" aria-disabled="true">10</div>
+                  <div class="day is-free" role="cell" aria-label="March 11, available">11</div>
+                  <div class="day is-free" role="cell" aria-label="March 12, available">12</div>
+                  <div class="day is-free" role="cell" aria-label="March 13, available">13</div>
+                  <div class="day is-free" role="cell" aria-label="March 14, available">14</div>
+                  <div class="day is-free" role="cell" aria-label="March 15, available">15</div>
+                  <div class="day is-free" role="cell" aria-label="March 16, available">16</div>
+                  <div class="day is-booked" role="cell" aria-label="March 17, booked, unavailable" aria-disabled="true">17</div>
+                </div>
+                <div class="calendar__legend">
+                  <span><i style="background:var(--color-success-bg)"></i>Available</span>
+                  <span><i style="background:var(--color-error-bg)"></i>Unavailable</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: Add-ons -->
+            <fieldset class="form-section" id="addons">
+              <legend>3. Add-ons (optional)</legend>
+              <p class="section-help">Choose the services you need. Prices are samples.</p>
+              <div class="addon-list">
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="catering"><span><strong>Catering</strong><small>Per guest, veg and non-veg options</small></span></span>
+                  <span class="addon__price">₹450 / guest</span>
+                </label>
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="decoration"><span><strong>Decoration</strong><small>Stage, entrance and table setup</small></span></span>
+                  <span class="addon__price">₹15,000</span>
+                </label>
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="sound"><span><strong>Sound System</strong><small>Mic, speakers and operator</small></span></span>
+                  <span class="addon__price">₹4,500</span>
+                </label>
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="projector"><span><strong>Projector</strong><small>HD projector with screen</small></span></span>
+                  <span class="addon__price">₹2,500</span>
+                </label>
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="parking"><span><strong>Parking</strong><small>Reserved parking for 50 vehicles</small></span></span>
+                  <span class="addon__price">₹3,000</span>
+                </label>
+                <label class="addon">
+                  <span class="addon__info"><input type="checkbox" name="addon" value="cleaning"><span><strong>Extra cleaning</strong><small>Deep cleaning after the event</small></span></span>
+                  <span class="addon__price">₹2,000</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 4: Contact and review -->
+            <fieldset class="form-section" id="contact">
+              <legend>4. Contact details and review</legend>
+              <p class="section-help">The owner will contact you using these details.</p>
+              <div class="field-grid field-grid--2">
+                <div class="field">
+                  <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+                  <input id="full-name" name="name" class="input" type="text" autocomplete="name" required minlength="2" aria-describedby="name-err">
+                  <span class="error-msg" id="name-err">Please enter your full name.</span>
+                </div>
+                <div class="field">
+                  <label for="email">Email <span aria-hidden="true">*</span></label>
+                  <input id="email" name="email" class="input" type="email" inputmode="email" autocomplete="email" required placeholder="name@example.com" aria-describedby="email-hint email-err">
+                  <span class="hint" id="email-hint">Your confirmation will be sent to this email.</span>
+                  <span class="error-msg" id="email-err">Enter a valid email address (name@example.com).</span>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone <span aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" class="input" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" aria-describedby="phone-hint phone-err">
+                  <span class="hint" id="phone-hint">10 digits, without the country code.</span>
+                  <span class="error-msg" id="phone-err">The phone number must be 10 digits.</span>
+                </div>
+                <div class="field">
+                  <label for="company">Company <span class="hint">(optional)</span></label>
+                  <input id="company" name="company" class="input" type="text" autocomplete="organization">
+                </div>
+              </div>
+              <div class="field mt-4">
+                <label for="requests">Special requests</label>
+                <textarea id="requests" name="requests" class="textarea" maxlength="400" placeholder="Accessibility needs, vegetarian-only menu, timing changes, and so on."></textarea>
+              </div>
+
+              <div class="mt-6">
+                <label class="check-row">
+                  <input type="checkbox" name="terms" required aria-describedby="terms-err">
+                  <span>I agree to the <a href="#terms">booking terms and cancellation policy</a>. <span aria-hidden="true">*</span></span>
+                </label>
+                <span class="error-msg" id="terms-err" style="display:none">You must accept the terms to continue.</span>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <a class="btn btn--ghost" href="halls.html">Back to halls</a>
+              <button type="submit" class="btn btn--accent" id="submit-btn">Submit Booking Request</button>
+            </div>
+          </form>
+
+          <aside class="price-summary" aria-labelledby="price-title">
+            <h2 id="price-title">Price summary</h2>
+            <ul>
+              <li><span>Hall (Royal Orchid, 1 slot)</span><span>₹45,000</span></li>
+              <li><span>Catering (250 guests × ₹450)</span><span>₹1,12,500</span></li>
+              <li><span>Decoration</span><span>₹15,000</span></li>
+              <li><span>Sound System</span><span>₹4,500</span></li>
+              <li><span>Subtotal</span><span>₹1,77,000</span></li>
+              <li><span>GST (18%)</span><span>₹31,860</span></li>
+            </ul>
+            <p class="total" style="display:flex;justify-content:space-between"><span>Estimated total</span><span>₹2,08,860</span></p>
+            <p class="note">This is a sample breakdown. The final price is confirmed later, and add-ons update based on your choices.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="terms" aria-labelledby="terms-title">
+      <div class="container">
+        <h2 id="terms-title">Booking terms</h2>
+        <ul class="policy-list">
+          <li>After you submit a request, the owner will contact you within 24 hours.</li>
+          <li>Advance payment applies after the booking is confirmed.</li>
+          <li>Cancellation policies vary by hall. See the details on each hall page.</li>
+          <li>This is a prototype, so submitting the form does not save any data.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span>EventHall</a>
+          <p style="margin-top:12px">Event and hall booking platform.</p>
+        </div>
+        <nav aria-labelledby="fe"><h2 id="fe">Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="halls.html">Halls</a></li><li><a href="book.html">Book Now</a></li><li><a href="dashboard.html">Owner Dashboard</a></li></ul></nav>
+        <nav aria-labelledby="fs"><h2 id="fs">Support</h2><ul><li><a href="halls.html#policies">Policies</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="#terms">Terms</a></li></ul></nav>
+        <address style="font-style:normal"><h2>Contact</h2><p style="margin:0 0 6px">12 Sample Road, Pune</p><p style="margin:0 0 6px"><a href="tel:+919800012345">+91 98000 12345</a></p><p style="margin:0"><a href="mailto:hello@eventhall.example">hello@eventhall.example</a></p></address>
+      </div>
+      <div class="footer-bottom"><p style="margin:0">&copy; 2025 EventHall. All rights reserved.</p><p style="margin:0">Prototype: no data is saved.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

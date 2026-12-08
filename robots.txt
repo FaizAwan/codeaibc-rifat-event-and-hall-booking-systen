@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /confirmation.html
+
+Sitemap: https://www.eventhall.example/sitemap.xml

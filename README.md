@@ -1,2 +1,5 @@
-# codeaibc-rifat-event-and-hall-booking-systen
-Event and Hall Booking systen by Rifat Hafeez
+# Event and Hall Booking systen
+
+Built by **Rifat Hafeez** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/rifat/event-and-hall-booking-systen/

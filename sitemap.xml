@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.eventhall.example/</loc>
+    <lastmod>2025-03-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.eventhall.example/images/hero/banquet-hall-hero-1600.jpg</image:loc>
+      <image:caption>Elegant banquet hall set up for a wedding reception</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.eventhall.example/halls.html</loc>
+    <lastmod>2025-03-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.eventhall.example/images/halls/royal-orchid-banquet-800.jpg</image:loc>
+      <image:caption>Royal Orchid Banquet hall with round dining tables and a lit stage</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.eventhall.example/book.html</loc>
+    <lastmod>2025-03-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

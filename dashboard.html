@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Bookings Dashboard | EventHall</title>
+  <meta name="description" content="Overview of hall bookings, upcoming events, pending requests and revenue for hall owners (sample data).">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.eventhall.example/dashboard.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EventHall">
+  <meta property="og:title" content="Owner Bookings Dashboard | EventHall">
+  <meta property="og:description" content="Bookings overview for hall owners.">
+  <meta property="og:url" content="https://www.eventhall.example/dashboard.html">
+  <meta property="og:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elegant banquet hall set up for a wedding reception">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Owner Bookings Dashboard | EventHall">
+  <meta name="twitter:description" content="Bookings overview for hall owners.">
+  <meta name="twitter:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta name="twitter:image:alt" content="Elegant banquet hall set up for a wedding reception">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="dash">
+    <aside class="sidebar" aria-label="Dashboard sidebar">
+      <a href="index.html" class="logo" aria-label="EventHall home">
+        <span class="logo__mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+        EventHall
+      </a>
+
+      <!-- Mobile: collapsible menu. Desktop: always visible via CSS. -->
+      <details class="sidebar-toggle">
+        <summary>Menu <span aria-hidden="true">+</span></summary>
+        <nav aria-label="Dashboard">
+          <ul>
+            <li><a href="dashboard.html" aria-current="page"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a></li>
+            <li><a href="#bookings"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Bookings</a></li>
+            <li><a href="halls.html"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13"/></svg>My halls</a></li>
+            <li><a href="book.html"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New booking</a></li>
+            <li><a href="index.html"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Back to site</a></li>
+          </ul>
+        </nav>
+      </details>
+
+      <div class="sidebar__foot">
+        <p style="margin:0">Owner: Royal Hospitality Pvt. Ltd.</p>
+        <p style="margin:0">Prototype: sample data only.</p>
+      </div>
+    </aside>
+
+    <main id="main" class="dash-main">
+      <header class="dash-head">
+        <div>
+          <span class="eyebrow">Owner dashboard</span>
+          <h1 style="margin:0">Bookings overview</h1>
+          <p>Summary of sample booking data for March 2025.</p>
+        </div>
+        <a class="btn btn--primary" href="book.html">+ New booking</a>
+      </header>
+
+      <div class="prototype-note" role="note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <p><strong>Prototype:</strong> The dashboard data is static and is not saved.</p>
+      </div>
+
+      <section aria-labelledby="stats-title">
+        <h2 id="stats-title" class="visually-hidden">Summary</h2>
+        <div class="stats">
+          <article class="stat">
+            <span class="stat__label"><span class="stat__icon" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/></svg></span>Total bookings</span>
+            <span class="stat__value">128</span>
+            <span class="stat__delta">+12 this month</span>
+          </article>
+          <article class="stat">
+            <span class="stat__label"><span class="stat__icon" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>Upcoming events</span>
+            <span class="stat__value">17</span>
+            <span class="stat__delta">Next 30 days</span>
+          </article>
+          <article class="stat">
+            <span class="stat__label"><span class="stat__icon" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></span>Pending requests</span>
+            <span class="stat__value">5</span>
+            <span class="stat__delta" style="color:var(--color-warning)">Needs review</span>
+          </article>
+          <article class="stat">
+            <span class="stat__label"><span class="stat__icon" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/></svg></span>Revenue (sample)</span>
+            <span class="stat__value">₹38.6L</span>
+            <span class="stat__delta">Confirmed bookings</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="bookings" aria-labelledby="bookings-title">
+        <div class="toolbar">
+          <h2 id="bookings-title" style="margin:0">Recent bookings</h2>
+          <div class="toolbar">
+            <div class="field">
+              <label for="status-filter">Status</label>
+              <select id="status-filter" class="select">
+                <option>All statuses</option>
+                <option>Confirmed</option>
+                <option>Pending</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop / tablet: table -->
+        <div class="table-wrap only-desktop">
+          <table>
+            <caption class="visually-hidden">Bookings with ID, customer, event type, hall, date, slot, status and actions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Booking ID</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Event type</th>
+                <th scope="col">Hall</th>
+                <th scope="col">Date</th>
+                <th scope="col">Slot</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EH-2025-00428</td>
+                <td>Ananya Sharma</td>
+                <td>Wedding</td>
+                <td>Royal Orchid Banquet</td>
+                <td>12 Mar 2025</td>
+                <td>Evening</td>
+                <td><span class="badge badge--success">Confirmed</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00428">View</a></td>
+              </tr>
+              <tr>
+                <td>EH-2025-00431</td>
+                <td>Priya Menon</td>
+                <td>Corporate</td>
+                <td>Skyline Conference Hall</td>
+                <td>14 Mar 2025</td>
+                <td>Full Day</td>
+                <td><span class="badge badge--warning">Pending</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00431">View</a></td>
+              </tr>
+              <tr>
+                <td>EH-2025-00433</td>
+                <td>Vikram Shah</td>
+                <td>Birthday</td>
+                <td>Garden Pavilion</td>
+                <td>16 Mar 2025</td>
+                <td>Afternoon</td>
+                <td><span class="badge badge--success">Confirmed</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00433">View</a></td>
+              </tr>
+              <tr>
+                <td>EH-2025-00436</td>
+                <td>Neha Kapoor</td>
+                <td>Engagement</td>
+                <td>Velvet Lounge</td>
+                <td>18 Mar 2025</td>
+                <td>Evening</td>
+                <td><span class="badge badge--warning">Pending</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00436">View</a></td>
+              </tr>
+              <tr>
+                <td>EH-2025-00439</td>
+                <td>Arjun Mehta</td>
+                <td>Workshop</td>
+                <td>Lakeside Workshop Studio</td>
+                <td>20 Mar 2025</td>
+                <td>Morning</td>
+                <td><span class="badge badge--error">Cancelled</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00439">View</a></td>
+              </tr>
+              <tr>
+                <td>EH-2025-00442</td>
+                <td>Sneha Iyer</td>
+                <td>Conference</td>
+                <td>Skyline Conference Hall</td>
+                <td>24 Mar 2025</td>
+                <td>Full Day</td>
+                <td><span class="badge badge--success">Confirmed</span></td>
+                <td><a class="btn btn--secondary btn--sm" href="#bookings" aria-label="View booking EH-2025-00442">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile: card layout -->
+        <div class="booking-cards only-mobile" aria-label="Bookings list">
+          <article class="booking-card">
+            <div class="booking-card__top"><strong>EH-2025-00428</strong><span class="badge badge--success">Confirmed</span></div>
+            <dl>
+              <div><dt>Customer</dt><dd>Ananya Sharma</dd></div>
+              <div><dt>Event</dt><dd>Wedding</dd></div>
+              <div><dt>Hall</dt><dd>Royal Orchid</dd></div>
+              <div><dt>Date / slot</dt><dd>12 Mar, Evening</dd></div>
+            </dl>
+            <a class="btn btn--secondary btn--sm" href="#bookings">View booking</a>
+          </article>
+          <article class="booking-card">
+            <div class="booking-card__top"><strong>EH-2025-00431</strong><span class="badge badge--warning">Pending</span></div>
+            <dl>
+              <div><dt>Customer</dt><dd>Priya Menon</dd></div>
+              <div><dt>Event</dt><dd>Corporate</dd></div>
+              <div><dt>Hall</dt><dd>Skyline</dd></div>
+              <div><dt>Date / slot</dt><dd>14 Mar, Full Day</dd></div>
+            </dl>
+            <a class="btn btn--secondary btn--sm" href="#bookings">View booking</a>
+          </article>
+          <article class="booking-card">
+            <div class="booking-card__top"><strong>EH-2025-00433</strong><span class="badge badge--success">Confirmed</span></div>
+            <dl>
+              <div><dt>Customer</dt><dd>Vikram Shah</dd></div>
+              <div><dt>Event</dt><dd>Birthday</dd></div>
+              <div><dt>Hall</dt><dd>Garden Pavilion</dd></div>
+              <div><dt>Date / slot</dt><dd>16 Mar, Afternoon</dd></div>
+            </dl>
+            <a class="btn btn--secondary btn--sm" href="#bookings">View booking</a>
+          </article>
+        </div>
+
+        <div class="legend" aria-label="Status legend">
+          <strong>Status legend:</strong>
+          <span class="badge badge--success">Confirmed: advance received, date locked</span>
+          <span class="badge badge--warning">Pending: owner review pending</span>
+          <span class="badge badge--error">Cancelled: booking cancelled</span>
+        </div>
+
+        <!-- Empty state example, shown when a filter returns no results -->
+        <div class="empty-state" style="margin-top:var(--space-5)" aria-live="polite">
+          <span class="empty-icon" aria-hidden="true"><svg class="icon icon--lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 14h8"/></svg></span>
+          <h3 style="margin:0">No bookings match this filter</h3>
+          <p>Try a different status or date filter. To create a new booking, use the button below.</p>
+          <a class="btn btn--primary" href="book.html">+ New booking</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
