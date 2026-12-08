@@ -13,7 +13,7 @@
   <meta property="og:title" content="Event Hall Booking | Wedding, Corporate & Banquet Halls">
   <meta property="og:description" content="Book wedding halls, conference rooms and banquet halls online with instant availability checks.">
   <meta property="og:url" content="https://www.eventhall.example/">
-  <meta property="og:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Event Hall Booking | EventHall">
   <meta name="twitter:description" content="Book wedding halls, conference rooms and banquet halls online.">
-  <meta name="twitter:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta name="twitter:image:alt" content="Elegant banquet hall set up for a wedding reception">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
     "url": "https://www.eventhall.example/",
     "telephone": "+91-98000-12345",
     "email": "hello@eventhall.example",
-    "image": "https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg",
+    "image": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg",
     "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
@@ -96,7 +96,7 @@
   </header>
 
   <main id="main">
-    <!-- Hero with full-width photo (falls back to a stock banquet photo) -->
+    <!-- Hero with full-width photo -->
     <section class="hero hero--photo" aria-labelledby="hero-title">
       <div class="hero__bg">
         <picture>
@@ -131,7 +131,7 @@
       </div>
     </section>
 
-    <!-- Event types -->
+    <!-- Event types: each button pre-filters the hall listing -->
     <section class="section" aria-labelledby="event-types-title">
       <div class="container">
         <header class="section__head">
@@ -279,7 +279,6 @@
             <div class="card__media">
               <span class="card__tag">Open air</span>
               <div class="event-photo" data-fallback>
-  <img src="https://codeaibc.commandercity.org/uploads/7/8b3d0a592d542bcb10ce.png" alt="ChatGPT Image Sep 22, 2026, 11 34 45 PM" loading="lazy" style="max-width:100%;height:auto">
                 <picture>
                   <source type="image/webp" srcset="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&amp;q=80&amp;fit=crop&amp;fm=webp 600w, https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&amp;q=80&amp;fit=crop&amp;fm=webp 800w" sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw">
                   <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&amp;q=80&amp;fit=crop&amp;fm=jpg" srcset="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&amp;q=80&amp;fit=crop&amp;fm=jpg 600w, https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg 800w" sizes="(min-width: 960px) 33vw, (min-width: 640px) 50vw, 100vw" width="800" height="600" alt="Garden Pavilion, an open-air venue with string lights and trees" loading="lazy" decoding="async" data-fallback-src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" onload="this.classList.add('is-loaded')" onerror="if(this.dataset.fallbackSrc&&this.src!==this.dataset.fallbackSrc){this.srcset='';this.src=this.dataset.fallbackSrc}else{this.closest('.event-photo').classList.add('is-fallback')}">
@@ -408,7 +407,7 @@
           </details>
           <details>
             <summary>How does this website work?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-            <p>This is a front-end prototype. In this version no data is saved, and the halls, bookings and availability are sample content.</p>
+            <p>This is a front-end prototype. Booking requests are saved in this browser only (localStorage), and the halls and availability are sample content.</p>
           </details>
         </div>
       </div>
@@ -475,9 +474,11 @@
 
       <div class="footer-bottom">
         <p>&copy; 2025 EventHall. All rights reserved.</p>
-        <p>Prototype: no data is saved. Sample content only.</p>
+        <p>Prototype: sample content only. Requests are stored in this browser.</p>
       </div>
     </div>
   </footer>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>

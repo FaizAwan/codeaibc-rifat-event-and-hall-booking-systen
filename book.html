@@ -13,7 +13,7 @@
   <meta property="og:title" content="Book an Event Hall Online | EventHall">
   <meta property="og:description" content="Send a hall booking request in four simple steps with transparent pricing.">
   <meta property="og:url" content="https://www.eventhall.example/book.html">
-  <meta property="og:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Book an Event Hall | EventHall">
   <meta name="twitter:description" content="Send a hall booking request in four simple steps.">
-  <meta name="twitter:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta name="twitter:image:alt" content="Elegant banquet hall set up for a wedding reception">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -93,7 +93,7 @@
 
         <div class="prototype-note" role="note">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-          <p><strong>Prototype note:</strong> This is a front-end prototype. Form data is not saved, and availability uses sample data.</p>
+          <p><strong>Prototype note:</strong> Requests are saved in this browser only (localStorage). Availability uses sample data.</p>
         </div>
 
         <ol class="step-indicator" aria-label="Booking progress">
@@ -218,26 +218,26 @@
                   <div class="dow" role="columnheader">Sun</div>
                   <div class="day is-empty" aria-hidden="true"></div>
                   <div class="day is-empty" aria-hidden="true"></div>
-                  <div class="day is-free" role="cell" aria-label="March 1, available">1</div>
-                  <div class="day is-free" role="cell" aria-label="March 2, available">2</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 1, available">1</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 2, available">2</div>
                   <div class="day is-booked" role="cell" aria-label="March 3, booked, unavailable" aria-disabled="true">3</div>
-                  <div class="day is-free" role="cell" aria-label="March 4, available">4</div>
-                  <div class="day is-free" role="cell" aria-label="March 5, available">5</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 4, available">4</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 5, available">5</div>
                   <div class="day is-booked" role="cell" aria-label="March 6, booked, unavailable" aria-disabled="true">6</div>
-                  <div class="day is-free" role="cell" aria-label="March 7, available">7</div>
-                  <div class="day is-free" role="cell" aria-label="March 8, available">8</div>
-                  <div class="day is-free" role="cell" aria-label="March 9, available">9</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 7, available">7</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 8, available">8</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 9, available">9</div>
                   <div class="day is-booked" role="cell" aria-label="March 10, booked, unavailable" aria-disabled="true">10</div>
-                  <div class="day is-free" role="cell" aria-label="March 11, available">11</div>
-                  <div class="day is-free" role="cell" aria-label="March 12, available">12</div>
-                  <div class="day is-free" role="cell" aria-label="March 13, available">13</div>
-                  <div class="day is-free" role="cell" aria-label="March 14, available">14</div>
-                  <div class="day is-free" role="cell" aria-label="March 15, available">15</div>
-                  <div class="day is-free" role="cell" aria-label="March 16, available">16</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 11, available">11</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 12, available">12</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 13, available">13</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 14, available">14</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 15, available">15</div>
+                  <div class="day is-free" role="button" tabindex="0" aria-label="March 16, available">16</div>
                   <div class="day is-booked" role="cell" aria-label="March 17, booked, unavailable" aria-disabled="true">17</div>
                 </div>
                 <div class="calendar__legend">
-                  <span><i style="background:var(--color-success-bg)"></i>Available</span>
+                  <span><i style="background:var(--color-success-bg)"></i>Available (select to fill the date)</span>
                   <span><i style="background:var(--color-error-bg)"></i>Unavailable</span>
                 </div>
               </div>
@@ -246,7 +246,7 @@
             <!-- Step 3: Add-ons -->
             <fieldset class="form-section" id="addons">
               <legend>3. Add-ons (optional)</legend>
-              <p class="section-help">Choose the services you need. Prices are samples.</p>
+              <p class="section-help">Choose the services you need. Prices are samples and update the summary.</p>
               <div class="addon-list">
                 <label class="addon">
                   <span class="addon__info"><input type="checkbox" name="addon" value="catering"><span><strong>Catering</strong><small>Per guest, veg and non-veg options</small></span></span>
@@ -318,7 +318,10 @@
 
             <div class="form-actions">
               <a class="btn btn--ghost" href="halls.html">Back to halls</a>
-              <button type="submit" class="btn btn--accent" id="submit-btn">Submit Booking Request</button>
+              <div class="button-row">
+                <button type="button" class="btn btn--ghost" data-reset-form>Clear form</button>
+                <button type="submit" class="btn btn--accent" id="submit-btn">Submit Booking Request</button>
+              </div>
             </div>
           </form>
 
@@ -326,14 +329,11 @@
             <h2 id="price-title">Price summary</h2>
             <ul>
               <li><span>Hall (Royal Orchid, 1 slot)</span><span>₹45,000</span></li>
-              <li><span>Catering (250 guests × ₹450)</span><span>₹1,12,500</span></li>
-              <li><span>Decoration</span><span>₹15,000</span></li>
-              <li><span>Sound System</span><span>₹4,500</span></li>
-              <li><span>Subtotal</span><span>₹1,77,000</span></li>
-              <li><span>GST (18%)</span><span>₹31,860</span></li>
+              <li><span>Subtotal</span><span>₹45,000</span></li>
+              <li><span>GST (18%)</span><span>₹8,100</span></li>
             </ul>
-            <p class="total" style="display:flex;justify-content:space-between"><span>Estimated total</span><span>₹2,08,860</span></p>
-            <p class="note">This is a sample breakdown. The final price is confirmed later, and add-ons update based on your choices.</p>
+            <p class="total" style="display:flex;justify-content:space-between"><span>Estimated total</span><span>₹53,100</span></p>
+            <p class="note">This is a sample breakdown. Choose add-ons and guests to update the total. The final price is confirmed later.</p>
           </aside>
         </div>
       </div>
@@ -346,7 +346,7 @@
           <li>After you submit a request, the owner will contact you within 24 hours.</li>
           <li>Advance payment applies after the booking is confirmed.</li>
           <li>Cancellation policies vary by hall. See the details on each hall page.</li>
-          <li>This is a prototype, so submitting the form does not save any data.</li>
+          <li>This is a prototype. Requests are stored only in this browser.</li>
         </ul>
       </div>
     </section>
@@ -363,8 +363,10 @@
         <nav aria-labelledby="fs"><h2 id="fs">Support</h2><ul><li><a href="halls.html#policies">Policies</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="#terms">Terms</a></li></ul></nav>
         <address style="font-style:normal"><h2>Contact</h2><p style="margin:0 0 6px">12 Sample Road, Pune</p><p style="margin:0 0 6px"><a href="tel:+919800012345">+91 98000 12345</a></p><p style="margin:0"><a href="mailto:hello@eventhall.example">hello@eventhall.example</a></p></address>
       </div>
-      <div class="footer-bottom"><p style="margin:0">&copy; 2025 EventHall. All rights reserved.</p><p style="margin:0">Prototype: no data is saved.</p></div>
+      <div class="footer-bottom"><p style="margin:0">&copy; 2025 EventHall. All rights reserved.</p><p style="margin:0">Prototype: requests are stored in this browser.</p></div>
     </div>
   </footer>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>

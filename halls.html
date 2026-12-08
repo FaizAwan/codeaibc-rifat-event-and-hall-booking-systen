@@ -13,7 +13,7 @@
   <meta property="og:title" content="Event Halls for Weddings, Conferences & Banquets">
   <meta property="og:description" content="Compare wedding, conference and banquet halls by capacity, price and amenities.">
   <meta property="og:url" content="https://www.eventhall.example/halls.html">
-  <meta property="og:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Event Halls | EventHall">
   <meta name="twitter:description" content="Compare wedding, conference and banquet halls.">
-  <meta name="twitter:image" content="https://www.eventhall.example/https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200&amp;q=80&amp;fit=crop&amp;fm=jpg">
   <meta name="twitter:image:alt" content="Elegant banquet hall set up for a wedding reception">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -43,9 +43,9 @@
         "@type": "ItemList",
         "name": "Event halls",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "item": { "@type": "EventVenue", "name": "Royal Orchid Banquet", "image": "https://www.eventhall.example/https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Pune, Camp", "maximumAttendeeCapacity": 600, "offers": { "@type": "Offer", "price": "45000", "priceCurrency": "INR" } } },
-          { "@type": "ListItem", "position": 2, "item": { "@type": "EventVenue", "name": "Skyline Conference Hall", "image": "https://www.eventhall.example/https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Mumbai, BKC", "maximumAttendeeCapacity": 250, "offers": { "@type": "Offer", "price": "30000", "priceCurrency": "INR" } } },
-          { "@type": "ListItem", "position": 3, "item": { "@type": "EventVenue", "name": "Garden Pavilion", "image": "https://www.eventhall.example/https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Bengaluru, Indiranagar", "maximumAttendeeCapacity": 350, "offers": { "@type": "Offer", "price": "38000", "priceCurrency": "INR" } } }
+          { "@type": "ListItem", "position": 1, "item": { "@type": "EventVenue", "name": "Royal Orchid Banquet", "image": "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Pune, Camp", "maximumAttendeeCapacity": 600, "offers": { "@type": "Offer", "price": "45000", "priceCurrency": "INR" } } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "EventVenue", "name": "Skyline Conference Hall", "image": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Mumbai, BKC", "maximumAttendeeCapacity": 250, "offers": { "@type": "Offer", "price": "30000", "priceCurrency": "INR" } } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "EventVenue", "name": "Garden Pavilion", "image": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&amp;q=80&amp;fit=crop&amp;fm=jpg", "address": "Bengaluru, Indiranagar", "maximumAttendeeCapacity": 350, "offers": { "@type": "Offer", "price": "38000", "priceCurrency": "INR" } } }
         ]
       }
     ]
@@ -107,7 +107,7 @@
       <div class="container">
         <h2 id="listing-title" class="visually-hidden">Hall listing</h2>
 
-        <form class="filter-bar" action="#" aria-describedby="filter-note" onsubmit="return false;">
+        <form class="filter-bar" action="#" aria-describedby="filter-note">
           <div class="filter-grid">
             <fieldset>
               <legend>Event type</legend>
@@ -142,7 +142,7 @@
             <fieldset>
               <legend>Price per slot</legend>
               <div class="field">
-                <label for="f-price">Maximum price</label>
+                <label for="f-price">Price range</label>
                 <select id="f-price" class="select" name="price">
                   <option value="">Any price</option>
                   <option>Up to ₹25,000</option>
@@ -156,7 +156,7 @@
           <fieldset>
             <legend>Amenities</legend>
             <div class="check-group">
-              <label class="check-pill"><input type="checkbox" name="amenity" value="ac" checked><span>AC</span></label>
+              <label class="check-pill"><input type="checkbox" name="amenity" value="ac"><span>AC</span></label>
               <label class="check-pill"><input type="checkbox" name="amenity" value="parking"><span>Parking</span></label>
               <label class="check-pill"><input type="checkbox" name="amenity" value="catering"><span>Catering</span></label>
               <label class="check-pill"><input type="checkbox" name="amenity" value="projector"><span>Projector</span></label>
@@ -165,7 +165,10 @@
             </div>
           </fieldset>
 
-          <p class="filter-note" id="filter-note">Filters are visual only in this prototype, so results do not update live.</p>
+          <div class="button-row" style="margin-top:var(--space-4)">
+            <button type="button" class="btn btn--ghost btn--sm" data-clear-filters>Clear filters</button>
+          </div>
+          <p class="filter-note" id="filter-note">Filters update the list as you change them.</p>
         </form>
 
         <div class="results-bar">
@@ -317,7 +320,6 @@
       </div>
     </section>
 
-    <!-- Hall detail -->
     <section class="section section--surface" id="hall-detail" aria-labelledby="detail-title">
       <div class="container">
         <header class="section__head">
@@ -422,8 +424,10 @@
         <nav aria-labelledby="fs"><h2 id="fs">Support</h2><ul><li><a href="#policies">Policies</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="book.html#terms">Terms</a></li></ul></nav>
         <address style="font-style:normal"><h2>Contact</h2><p style="margin:0 0 6px">12 Sample Road, Pune</p><p style="margin:0 0 6px"><a href="tel:+919800012345">+91 98000 12345</a></p><p style="margin:0"><a href="mailto:hello@eventhall.example">hello@eventhall.example</a></p></address>
       </div>
-      <div class="footer-bottom"><p style="margin:0">&copy; 2025 EventHall. All rights reserved.</p><p style="margin:0">Prototype: no data is saved.</p></div>
+      <div class="footer-bottom"><p style="margin:0">&copy; 2025 EventHall. All rights reserved.</p><p style="margin:0">Prototype: requests are stored in this browser.</p></div>
     </div>
   </footer>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>
