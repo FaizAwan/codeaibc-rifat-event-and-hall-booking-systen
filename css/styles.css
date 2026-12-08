@@ -1,10 +1,10 @@
 /* ==========================================================================
    EventHall: Shared stylesheet
-   Only the additions for interactive states are shown here as new rules.
-   Existing rules in this file stay as they are.
+   Existing rules stay as they are. Interaction helpers and the dashboard
+   styles are appended below and reuse the existing design tokens.
    ========================================================================== */
 
-/* ---------- Added: interactive state helpers ---------- */
+/* ---------- Interactive state helpers ---------- */
 
 /* Toast notifications (announced via role="status") */
 .toast {
@@ -92,3 +92,206 @@ body.no-scroll { overflow: hidden; }
   .calendar__grid .day { min-height: 44px; }
   .check-pill span { min-height: 44px; }
 }
+
+/* ==========================================================================
+   Owner dashboard
+   ========================================================================== */
+
+.dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.dash-head__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Loading, error and status panels reserve their own space to avoid layout shift */
+.dash-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e1ee);
+  font-size: var(--fs-sm);
+  color: var(--color-muted, #5b5670);
+}
+.dash-state[data-state="error"] {
+  border-color: var(--color-error);
+  background: #fff8f8;
+  color: var(--color-error);
+}
+.dash-state__spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border, #e5e1ee);
+  border-top-color: var(--color-primary);
+  animation: dashSpin 0.9s linear infinite;
+}
+@keyframes dashSpin { to { transform: rotate(360deg); } }
+
+/* Summary cards */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.dash-stat {
+  display: grid;
+  gap: var(--space-1);
+  min-height: 140px;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e1ee);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.06));
+  transition: transform var(--t-base, 200ms) var(--ease, ease), box-shadow var(--t-base, 200ms) var(--ease, ease);
+}
+.dash-stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, 0 6px 18px rgba(0, 0, 0, 0.08)); }
+.dash-stat__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft, #efe9fb);
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+.dash-stat__label { font-size: var(--fs-sm); font-weight: 600; color: var(--color-muted, #5b5670); }
+.dash-stat__value {
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-dark);
+  font-variant-numeric: tabular-nums;
+}
+.dash-stat__hint { font-size: var(--fs-xs, 0.8125rem); color: var(--color-muted, #5b5670); }
+
+/* Toolbar: heading left, filters right */
+.dash-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.dash-toolbar h2 { margin-bottom: var(--space-1); }
+.dash-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+.dash-filters .field { min-width: 180px; }
+.dash-filters .select:focus-visible,
+.dash-filters .btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* Table styling */
+.dash-table th[scope="row"] { font-weight: 700; color: var(--color-dark); }
+.dash-table tbody tr { transition: background var(--t-fast, 150ms) var(--ease, ease); }
+.dash-table tbody tr:hover { background: var(--color-primary-soft, #f6f3fc); }
+.dash-count { margin: var(--space-3) 0 0; min-height: 1.4em; font-size: var(--fs-sm); }
+
+/* Mobile booking cards */
+.booking-cards { display: grid; gap: var(--space-4); }
+.booking-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e1ee);
+}
+.booking-card__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.booking-card dl { display: grid; gap: var(--space-2); margin: 0; }
+.booking-card dl > div { display: flex; justify-content: space-between; gap: var(--space-3); }
+.booking-card dt { color: var(--color-muted, #5b5670); font-size: var(--fs-sm); }
+.booking-card dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* Halls overview */
+.dash-halls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-4);
+}
+.dash-hall {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e1ee);
+  transition: box-shadow var(--t-base, 200ms) var(--ease, ease);
+}
+.dash-hall:hover { box-shadow: var(--shadow-md, 0 6px 18px rgba(0, 0, 0, 0.08)); }
+.dash-hall__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); flex-wrap: wrap; }
+.dash-hall h3 { margin: 0; font-size: var(--fs-base, 1rem); }
+.dash-hall p { margin: 0; }
+.dash-hall__meta { font-size: var(--fs-sm); font-weight: 600; }
+.dash-hall__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* Quick actions */
+.dash-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+.dash-action {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e5e1ee);
+  color: var(--color-dark);
+  text-decoration: none;
+  transition: transform var(--t-base, 200ms) var(--ease, ease), border-color var(--t-base, 200ms) var(--ease, ease);
+}
+.dash-action:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+.dash-action:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.dash-action__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft, #efe9fb);
+  color: var(--color-primary);
+}
+.dash-action small { display: block; color: var(--color-muted, #5b5670); font-size: var(--fs-sm); }
+
+/* Responsive: stats 4-up on wide screens */
+@media (min-width: 760px) {
+  .dash-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Reduced motion: no transitions or spinners that move */
+@media (prefers-reduced-motion: reduce) {
+  .dash-stat,
+  .dash-action,
+  .dash-hall,
+  .dash-table tbody tr { transition: none; }
+  .dash-stat:hover,
+  .dash-action:hover { transform: none; }
+  .dash-state__spinner { animation: none; border-top-color: var(--color-border, #e5e1ee); }
+}
+
+/* Avoid horizontal overflow on very small screens */
+.dash-state,
+.dash-stat,
+.booking-card,
+.dash-hall,
+.dash-action { min-width: 0; overflow-wrap: anywhere; }

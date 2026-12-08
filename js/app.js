@@ -8,12 +8,12 @@
   /* ---------- Config ---------- */
   var STORE_KEY = "eventhall:v1:bookings";
   var HALLS = {
-    "royal-orchid": { name: "Royal Orchid Banquet", seated: 600, price: 45000 },
-    "skyline":      { name: "Skyline Conference Hall", seated: 250, price: 30000 },
-    "garden":       { name: "Garden Pavilion", seated: 350, price: 38000 },
-    "lakeside":     { name: "Lakeside Workshop Studio", seated: 60, price: 12000 },
-    "velvet":       { name: "Velvet Lounge", seated: 120, price: 22000 },
-    "heritage":     { name: "Heritage Courtyard", seated: 450, price: 52000 }
+    "royal-orchid": { name: "Royal Orchid Banquet", seated: 600, price: 45000, href: "halls.html#hall-royal-orchid", type: "Wedding" },
+    "skyline":      { name: "Skyline Conference Hall", seated: 250, price: 30000, href: "halls.html#hall-skyline", type: "Conference" },
+    "garden":       { name: "Garden Pavilion", seated: 350, price: 38000, href: "halls.html#hall-garden", type: "Open air" },
+    "lakeside":     { name: "Lakeside Workshop Studio", seated: 60, price: 12000, href: "halls.html#hall-lakeside", type: "Workshop" },
+    "velvet":       { name: "Velvet Lounge", seated: 120, price: 22000, href: "halls.html#hall-velvet", type: "Engagement" },
+    "heritage":     { name: "Heritage Courtyard", seated: 450, price: 52000, href: "halls.html#hall-heritage", type: "Banquet" }
   };
   var ADDON_PRICES = {
     catering: { label: "Catering", perGuest: 450 },
@@ -24,7 +24,13 @@
     cleaning: { label: "Extra cleaning", flat: 2000 }
   };
   var GST_RATE = 0.18;
-  var BOOKED_DAYS = [3, 6, 10, 17];
+  var SLOT_LABELS = {
+    morning: "Morning (9:00 AM – 1:00 PM)",
+    afternoon: "Afternoon (2:00 PM – 6:00 PM)",
+    evening: "Evening (7:00 PM – 11:00 PM)",
+    fullday: "Full Day (9:00 AM – 11:00 PM)"
+  };
+  var STATUS_ORDER = { Pending: 0, Confirmed: 1, Cancelled: 2 };
 
   /* ---------- Utilities ---------- */
   function esc(value) {
@@ -51,37 +57,52 @@
     setTimeout(function () { region.textContent = message; }, 50);
   }
 
+  function formatDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T00:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function slotLabel(slot) {
+    return SLOT_LABELS[slot] || slot;
+  }
+  function todayIso() {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
   /* ---------- Data layer (localStorage) ---------- */
   var Store = {
     read: function () {
-      try {
-        var raw = localStorage.getItem(STORE_KEY);
-        var parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return []; // corrupted data: start clean, never crash
-      }
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw); // throws on corruption; caller handles
+      return Array.isArray(parsed) ? parsed.filter(function (b) { return b && typeof b === "object" && b.id; }) : [];
+    },
+    safeRead: function () {
+      try { return { ok: true, list: Store.read() }; }
+      catch (e) { return { ok: false, list: [] }; }
     },
     write: function (list) {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; }
       catch (e) { return false; }
     },
     add: function (booking) {
-      var list = Store.read();
+      var list = Store.safeRead().list;
       list.unshift(booking);
       return Store.write(list);
     },
     update: function (id, patch) {
-      var list = Store.read().map(function (b) {
+      var list = Store.safeRead().list.map(function (b) {
         return b.id === id ? Object.assign({}, b, patch) : b;
       });
       return Store.write(list);
     },
     remove: function (id) {
-      return Store.write(Store.read().filter(function (b) { return b.id !== id; }));
+      return Store.write(Store.safeRead().list.filter(function (b) { return b.id !== id; }));
     },
     get: function (id) {
-      return Store.read().filter(function (b) { return b.id === id; })[0] || null;
+      return Store.safeRead().list.filter(function (b) { return b.id === id; })[0] || null;
     }
   };
 
@@ -182,8 +203,7 @@
 
     // Minimum date = today
     if (dateInput) {
-      var today = new Date();
-      dateInput.min = today.toISOString().slice(0, 10);
+      dateInput.min = todayIso();
     }
 
     // Preselect hall from ?hall=
@@ -236,7 +256,7 @@
         var now = new Date();
         var d = new Date(now.getFullYear(), now.getMonth(), num);
         if (dateInput) {
-          dateInput.value = d.toISOString().slice(0, 10);
+          dateInput.value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
           dateInput.dispatchEvent(new Event("change"));
         }
         $$(".calendar .day.is-selected").forEach(function (x) { x.classList.remove("is-selected"); });
@@ -262,7 +282,7 @@
         var typeSel = $("#event-type"); if (typeSel) typeSel.value = existing.eventType;
         var slot = $("input[name='slot'][value='" + existing.slot + "']");
         if (slot) slot.checked = true;
-        existing.addons.forEach(function (k) {
+        (existing.addons || []).forEach(function (k) {
           var c = $("input[name='addon'][value='" + k + "']");
           if (c) c.checked = true;
         });
@@ -327,16 +347,13 @@
       }
 
       if (dateInput) {
-        var today = new Date(); today.setHours(0, 0, 0, 0);
         var picked = dateInput.value ? new Date(dateInput.value + "T00:00:00") : null;
-        if (!picked || isNaN(picked) || picked < today) bad(dateInput, "Please choose a valid future date.");
+        if (!picked || isNaN(picked) || dateInput.value < todayIso()) bad(dateInput, "Please choose a valid future date.");
       }
 
       var slotChecked = $("input[name='slot']:checked", form);
       if (!slotChecked) {
         var firstSlot = $("input[name='slot']", form);
-        var tiles = firstSlot && firstSlot.closest(".radio-tiles");
-        if (tiles) { var m = document.createElement("span"); }
         bad(firstSlot, "Please choose a time slot.");
       }
 
@@ -394,7 +411,7 @@
       };
 
       setTimeout(function () {
-        var ok = Store.add(booking);
+        var ok = editing ? Store.update(editing, booking) : Store.add(booking);
         if (!ok) {
           setBusy(submitBtn, false);
           toast("Could not save your request. Storage may be full or blocked.", "error");
@@ -413,7 +430,8 @@
     if (!summary) return;
     var params = new URLSearchParams(window.location.search);
     var id = params.get("id");
-    var booking = id ? Store.get(id) : Store.read()[0];
+    var list = Store.safeRead().list;
+    var booking = id ? Store.get(id) : list[0];
     var card = summary.closest(".card");
     if (!booking) {
       if (card) card.innerHTML = '<div class="card__body"><p>No recent booking was found on this device. <a href="book.html">Send a new request</a>.</p></div>';
@@ -430,20 +448,11 @@
         "<div><dt>Date</dt><dd>" + esc(formatDate(booking.date)) + "</dd></div>" +
         "<div><dt>Slot</dt><dd>" + esc(slotLabel(booking.slot)) + "</dd></div>" +
         "<div><dt>Guests</dt><dd>" + esc(booking.guests) + "</dd></div>" +
-        "<div><dt>Add-ons</dt><dd>" + esc(booking.addons.map(function (k) { return ADDON_PRICES[k] ? ADDON_PRICES[k].label : k; }).join(", ") || "None") + "</dd></div>" +
+        "<div><dt>Add-ons</dt><dd>" + esc((booking.addons || []).map(function (k) { return ADDON_PRICES[k] ? ADDON_PRICES[k].label : k; }).join(", ") || "None") + "</dd></div>" +
         "<div><dt>Estimated total</dt><dd>" + inr(breakdown.total) + " (incl. GST)</dd></div>";
     }
     var img = $(".summary-thumb img");
     if (img && booking.hallName) img.alt = booking.hallName + " hall thumbnail";
-  }
-
-  function formatDate(iso) {
-    if (!iso) return "";
-    var d = new Date(iso + "T00:00:00");
-    return isNaN(d) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-  }
-  function slotLabel(slot) {
-    return { morning: "Morning (9:00 AM – 1:00 PM)", afternoon: "Afternoon (2:00 PM – 6:00 PM)", evening: "Evening (7:00 PM – 11:00 PM)", fullday: "Full Day (9:00 AM – 11:00 PM)" }[slot] || slot;
   }
 
   /* ---------- Page: halls listing (filters) ---------- */
@@ -507,61 +516,176 @@
     apply();
   }
 
-  /* ---------- Page: dashboard ---------- */
+  /* ---------- Page: owner dashboard ---------- */
   function initDashboard() {
-    var table = $(".bookings-table") || $(".table-wrap");
-    if (!$("#bookings")) return;
-    var list = $("#bookings");
-    var statusFilter = $("#status-filter");
-    var modal = $("#confirm-modal");
+    var root = $("#bookings-body");
+    if (!root) return;
 
-    function render() {
-      var stored = Store.read();
-      var filter = statusFilter ? statusFilter.value : "All statuses";
-      var rows = stored.filter(function (b) {
-        return filter === "All statuses" || b.status === filter;
-      });
-      var tbody = $("tbody", list);
-      var cardsWrap = $(".booking-cards", list);
-      if (tbody) {
-        tbody.innerHTML = rows.map(function (b) {
-          return "<tr data-id='" + esc(b.id) + "'>" +
-            "<td>" + esc(b.id) + "</td><td>" + esc(b.name) + "</td><td>" + esc(b.eventType) + "</td>" +
-            "<td>" + esc(b.hallName) + "</td><td>" + esc(formatDate(b.date)) + "</td><td>" + esc(b.slot) + "</td>" +
-            "<td>" + statusBadge(b.status) + "</td>" +
-            "<td class='row-actions'>" + actionButtons(b) + "</td></tr>";
-        }).join("");
-      }
-      if (cardsWrap) {
-        cardsWrap.innerHTML = rows.map(function (b) {
-          return "<article class='booking-card' data-id='" + esc(b.id) + "'>" +
-            "<div class='booking-card__top'><strong>" + esc(b.id) + "</strong>" + statusBadge(b.status) + "</div>" +
-            "<dl><div><dt>Customer</dt><dd>" + esc(b.name) + "</dd></div><div><dt>Event</dt><dd>" + esc(b.eventType) + "</dd></div>" +
-            "<div><dt>Hall</dt><dd>" + esc(b.hallName) + "</dd></div><div><dt>Date / slot</dt><dd>" + esc(formatDate(b.date)) + ", " + esc(b.slot) + "</dd></div></dl>" +
-            actionButtons(b) + "</article>";
-        }).join("");
-      }
-      var empty = $(".empty-state");
-      if (empty) empty.hidden = rows.length !== 0 && stored.length !== 0;
-      var stats = $$(".stat__value");
-      if (stats[0]) stats[0].textContent = stored.length;
-      if (stats[2]) stats[2].textContent = stored.filter(function (b) { return b.status === "Pending"; }).length;
-    }
+    var loadingEl = $(".dash-state[data-state='loading']");
+    var errorEl = $(".dash-state[data-state='error']");
+    var statsWrap = $("#dash-stats");
+    var tableBody = $("#bookings-body");
+    var cardsWrap = $("#bookings-cards");
+    var countEl = $("#bookings-count");
+    var emptyEl = $("#bookings-empty");
+    var statusSel = $("#status-filter");
+    var sortSel = $("#sort-by");
+    var resetBtn = $("#reset-filters");
+    var hallsWrap = $("#dash-halls");
+    var modal = $("#confirm-modal");
+    var okBtn = $("#confirm-ok");
+    var pending = null;
+    var loaded = false;
 
     function statusBadge(status) {
       var cls = status === "Confirmed" ? "success" : status === "Cancelled" ? "error" : "warning";
       return "<span class='badge badge--" + cls + "'>" + esc(status) + "</span>";
     }
+
     function actionButtons(b) {
       var cancel = b.status === "Cancelled" ? "" :
         "<button type='button' class='btn btn--ghost btn--sm' data-action='cancel' data-id='" + esc(b.id) + "' aria-label='Cancel booking " + esc(b.id) + "'>Cancel</button>";
-      return "<button type='button' class='btn btn--secondary btn--sm' data-action='view' data-id='" + esc(b.id) + "' aria-label='View booking " + esc(b.id) + "'>View</button> " +
-        "<a class='btn btn--ghost btn--sm' href='book.html?edit=" + encodeURIComponent(b.id) + "' aria-label='Edit booking " + esc(b.id) + "'>Edit</a> " +
+      return "<div class='row-actions'>" +
+        "<button type='button' class='btn btn--secondary btn--sm' data-action='view' data-id='" + esc(b.id) + "' aria-label='View booking " + esc(b.id) + "'>View</button>" +
+        "<a class='btn btn--ghost btn--sm' href='book.html?edit=" + encodeURIComponent(b.id) + "' aria-label='Edit booking " + esc(b.id) + "'>Edit</a>" +
         cancel +
-        " <button type='button' class='btn btn--ghost btn--sm' data-action='delete' data-id='" + esc(b.id) + "' aria-label='Delete booking " + esc(b.id) + "'>Delete</button>";
+        "<button type='button' class='btn btn--ghost btn--sm' data-action='delete' data-id='" + esc(b.id) + "' aria-label='Delete booking " + esc(b.id) + "'>Delete</button>" +
+        "</div>";
     }
 
-    var pendingAction = null;
+    function normaliseList(list) {
+      return list.map(function (b) {
+        return {
+          id: String(b.id),
+          status: STATUS_ORDER[b.status] !== undefined ? b.status : "Pending",
+          name: b.name || "",
+          eventType: b.eventType || "",
+          eventName: b.eventName || "",
+          hall: b.hall || "",
+          hallName: b.hallName || (HALLS[b.hall] ? HALLS[b.hall].name : "Unknown hall"),
+          date: b.date || "",
+          slot: b.slot || "",
+          createdAt: b.createdAt || "",
+          addons: b.addons || [],
+          guests: b.guests || 0,
+          total: b.total || 0
+        };
+      });
+    }
+
+    function computeStats(list) {
+      var today = todayIso();
+      var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      var upcoming = list.filter(function (b) { return b.status !== "Cancelled" && b.date >= today; }).length;
+      var week = list.filter(function (b) { return new Date(b.createdAt).getTime() >= weekAgo; }).length;
+      return { total: list.length, upcoming: upcoming, week: week };
+    }
+
+    function renderStats(list) {
+      var s = computeStats(list);
+      var set = function (key, val) {
+        var el = $("[data-stat='" + key + "']", statsWrap);
+        if (el) el.textContent = val;
+      };
+      set("total", s.total);
+      set("upcoming", s.upcoming);
+      set("week", s.week);
+      set("halls", Object.keys(HALLS).length);
+    }
+
+    function renderHalls(list) {
+      if (!hallsWrap) return;
+      var today = todayIso();
+      hallsWrap.innerHTML = Object.keys(HALLS).map(function (key) {
+        var h = HALLS[key];
+        var upcomingForHall = list.filter(function (b) {
+          return b.hall === key && b.status !== "Cancelled" && b.date >= today;
+        }).length;
+        var status = upcomingForHall > 0 ? "Booked soon" : "Available";
+        var cls = upcomingForHall > 0 ? "warning" : "success";
+        return "<article class='dash-hall'>" +
+          "<div class='dash-hall__top'><h3>" + esc(h.name) + "</h3><span class='badge badge--" + cls + "'>" + esc(status) + "</span></div>" +
+          "<p class='muted'>" + esc(h.type) + " · Up to " + esc(h.seated) + " guests</p>" +
+          "<p class='dash-hall__meta'>" + inr(h.price) + " per slot · " + upcomingForHall + " upcoming booking" + (upcomingForHall === 1 ? "" : "s") + "</p>" +
+          "<div class='dash-hall__actions'>" +
+          "<a class='btn btn--secondary btn--sm' href='" + esc(h.href) + "'>View hall</a>" +
+          "<a class='btn btn--primary btn--sm' href='book.html?hall=" + encodeURIComponent(key) + "'>Book this hall</a>" +
+          "</div></article>";
+      }).join("");
+    }
+
+    function applyFilterAndSort(list) {
+      var status = statusSel ? statusSel.value : "all";
+      var sort = sortSel ? sortSel.value : "date-asc";
+      var rows = list.filter(function (b) { return status === "all" || b.status === status; });
+      rows.sort(function (a, b) {
+        if (sort === "date-asc") return (a.date || "").localeCompare(b.date || "");
+        if (sort === "date-desc") return (b.date || "").localeCompare(a.date || "");
+        if (sort === "created-desc") return (b.createdAt || "").localeCompare(a.createdAt || "");
+        if (sort === "status") return (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || (a.date || "").localeCompare(b.date || "");
+        return 0;
+      });
+      return rows;
+    }
+
+    function renderRows(rows) {
+      tableBody.innerHTML = rows.map(function (b) {
+        return "<tr>" +
+          "<th scope='row'>" + esc(b.id) + "</th>" +
+          "<td>" + esc(b.name) + "</td>" +
+          "<td>" + esc(b.eventType) + "</td>" +
+          "<td>" + esc(b.hallName) + "</td>" +
+          "<td>" + esc(formatDate(b.date)) + "</td>" +
+          "<td>" + esc(slotLabel(b.slot)) + "</td>" +
+          "<td>" + statusBadge(b.status) + "</td>" +
+          "<td>" + actionButtons(b) + "</td>" +
+          "</tr>";
+      }).join("");
+      cardsWrap.innerHTML = rows.map(function (b) {
+        return "<article class='booking-card'>" +
+          "<div class='booking-card__top'><strong>" + esc(b.id) + "</strong>" + statusBadge(b.status) + "</div>" +
+          "<dl>" +
+          "<div><dt>Customer</dt><dd>" + esc(b.name) + "</dd></div>" +
+          "<div><dt>Event</dt><dd>" + esc(b.eventType) + "</dd></div>" +
+          "<div><dt>Hall</dt><dd>" + esc(b.hallName) + "</dd></div>" +
+          "<div><dt>Date</dt><dd>" + esc(formatDate(b.date)) + "</dd></div>" +
+          "<div><dt>Slot</dt><dd>" + esc(slotLabel(b.slot)) + "</dd></div>" +
+          "</dl>" + actionButtons(b) + "</article>";
+      }).join("");
+    }
+
+    function render() {
+      var read = Store.safeRead();
+      if (!read.ok) {
+        showState("error");
+        return;
+      }
+      var list = normaliseList(read.list);
+      renderStats(list);
+      renderHalls(list);
+      var rows = applyFilterAndSort(list);
+      renderRows(rows);
+      if (countEl) {
+        countEl.textContent = rows.length === 0
+          ? ""
+          : "Showing " + rows.length + " of " + list.length + " booking" + (list.length === 1 ? "" : "s") + ".";
+      }
+      if (emptyEl) emptyEl.hidden = list.length !== 0;
+      var tableWrap = $(".table-wrap");
+      if (tableWrap) tableWrap.hidden = list.length === 0;
+      cardsWrap.hidden = list.length === 0;
+      if (list.length > 0 && rows.length === 0 && countEl) {
+        countEl.textContent = "No bookings match this filter.";
+      }
+      showState("ready");
+    }
+
+    function showState(state) {
+      if (loadingEl) loadingEl.hidden = state !== "loading";
+      if (errorEl) errorEl.hidden = state !== "error";
+      if (state === "ready") loaded = true;
+    }
+
     function askConfirm(title, text, confirmLabel, onConfirm, trigger) {
       if (!modal) {
         if (window.confirm(title + "\n" + text)) onConfirm();
@@ -569,54 +693,93 @@
       }
       $("#confirm-title").textContent = title;
       $("#confirm-text").textContent = text;
-      var ok = $("#confirm-ok");
-      ok.textContent = confirmLabel;
-      pendingAction = onConfirm;
+      okBtn.textContent = confirmLabel;
+      pending = onConfirm;
       Modal.open(modal, trigger);
     }
 
-    if (statusFilter) statusFilter.addEventListener("change", render);
-
-    list.addEventListener("click", function (e) {
+    // Event delegation for row and card actions
+    function handleAction(e) {
       var btn = e.target.closest("[data-action]");
       if (!btn) return;
-      var id = btn.dataset.id;
-      var action = btn.dataset.action;
+      var id = btn.getAttribute("data-id");
+      var action = btn.getAttribute("data-action");
+      var b = Store.get(id);
+      if (!b) { toast("That booking no longer exists.", "error"); render(); return; }
+
       if (action === "view") {
-        var b = Store.get(id);
-        if (!b) return;
+        announce(b.id + ", " + b.hallName + ", " + formatDate(b.date) + ", " + b.status);
         toast(b.id + " · " + b.hallName + " · " + formatDate(b.date) + " · " + b.status, "info");
       }
       if (action === "cancel") {
-        askConfirm("Cancel this booking?", "Booking " + id + " will be marked as cancelled.", "Cancel booking", function () {
-          Store.update(id, { status: "Cancelled" });
-          render();
-          toast("Booking " + id + " cancelled", "success");
-        }, btn);
+        askConfirm(
+          "Cancel this booking?",
+          "Booking " + id + " for " + b.hallName + " on " + formatDate(b.date) + " will be marked as cancelled.",
+          "Cancel booking",
+          function () {
+            if (Store.update(id, { status: "Cancelled" })) {
+              render();
+              toast("Booking " + id + " cancelled", "success");
+              announce("Booking " + id + " cancelled");
+            } else {
+              toast("Could not update the booking. Storage may be blocked.", "error");
+            }
+          },
+          btn
+        );
       }
       if (action === "delete") {
-        askConfirm("Delete this booking?", "Booking " + id + " will be permanently removed from this device.", "Delete booking", function () {
-          Store.remove(id);
-          render();
-          toast("Booking " + id + " deleted", "success");
-        }, btn);
+        askConfirm(
+          "Delete this booking?",
+          "Booking " + id + " will be permanently removed from this device.",
+          "Delete booking",
+          function () {
+            if (Store.remove(id)) {
+              render();
+              toast("Booking " + id + " deleted", "success");
+              announce("Booking " + id + " deleted");
+            } else {
+              toast("Could not delete the booking. Storage may be blocked.", "error");
+            }
+          },
+          btn
+        );
       }
+    }
+
+    if (tableBody) tableBody.addEventListener("click", handleAction);
+    if (cardsWrap) cardsWrap.addEventListener("click", handleAction);
+
+    if (statusSel) statusSel.addEventListener("change", render);
+    if (sortSel) sortSel.addEventListener("change", render);
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      if (statusSel) statusSel.value = "all";
+      if (sortSel) sortSel.value = "date-asc";
+      render();
+      announce("Filters reset");
     });
 
-    var ok = $("#confirm-ok");
-    if (ok) ok.addEventListener("click", function () {
-      var fn = pendingAction;
-      pendingAction = null;
+    var retry = $("[data-retry]");
+    if (retry) retry.addEventListener("click", function () {
+      showState("loading");
+      setTimeout(render, 200);
+    });
+
+    if (okBtn) okBtn.addEventListener("click", function () {
+      var fn = pending;
+      pending = null;
       Modal.close(modal);
       if (fn) fn();
     });
 
-    render();
+    // Simulated short load so the loading state is visible and layout stays stable
+    showState("loading");
+    setTimeout(render, 150);
   }
 
-  /* ---------- Global: menus, FAQ, newsletter-style links ---------- */
+  /* ---------- Global: menus, FAQ, placeholders ---------- */
   function initGlobal() {
-    // Close mobile menus when a link inside is followed or when clicking outside
+    // Close mobile menus when clicking outside or following a link
     document.addEventListener("click", function (e) {
       $$("details.mobile-menu[open], details.sidebar-toggle[open]").forEach(function (d) {
         if (!d.contains(e.target)) d.removeAttribute("open");
@@ -637,7 +800,7 @@
         toast("Social profile links are placeholders in this prototype.", "info");
       });
     });
-    // Disable Prev on the first page, Next on the last
+    // Hall pagination (sample)
     var pager = $(".pagination");
     if (pager) {
       pager.addEventListener("click", function (e) {
@@ -660,7 +823,7 @@
 
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
-    try { initGlobal(); } catch (e) { /* never break the page */ }
+    try { initGlobal(); } catch (e) { console.error(e); }
     try { initBookingPage(); } catch (e) { console.error(e); }
     try { initConfirmationPage(); } catch (e) { console.error(e); }
     try { initHallFilters(); } catch (e) { console.error(e); }
